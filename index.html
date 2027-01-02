@@ -1,116 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>2027 Countdown & Goals Board</title>
-    <link rel="stylesheet" href="style.css">
-    <!--Confetti library for midnight celebration -->
-    <script src="https://jsdelvr.net" defer></script>
-    <script src="script.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Watch & Goals Board</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Confetti library for goal completion celebration -->
+  <script src="https://jsdelivr.net" defer></script>
+  <script src="script.js" defer></script>
 </head>
 <body>
-        <!-- Discreet Midnight Fireworks Preview Button -->
-         <div class="fireworks">
-      <button id="preview-midnight-btn" class="preview-btn" type="button">
-         Test Fireworks
-      </button>
-      </div>
+  <!-- Discreet Admin-Only Fireworks Preview Button (Press Ctrl+Shift+F or add ?admin=true) -->
+  <div class="fireworks">
+    <button id="preview-midnight-btn" class="preview-btn" type="button" hidden>
+      🎆 Preview Midnight
+    </button>
+  </div>
 
-    <!-- Full-Screen Midnight Blackout & Fireworks Takeover -->
+  <!-- Full-Screen Midnight Blackout & Fireworks Takeover -->
   <div id="celebration-overlay" class="celebration-overlay" hidden>
     <canvas id="fireworks-canvas"></canvas>
 
     <div class="midnight-message">
       <p class="midnight-sub">WELCOME TO THE NEW YEAR</p>
-      <h1 class="midnight-title"> HAPPY NEW YEAR 2027! </h1>
+      <h1 class="midnight-title">HAPPY NEW YEAR 2027!</h1>
       <button id="continue-board-btn" class="continue-btn">Continue to My 2027 Goals →</button>
     </div>
   </div>
 
-    <div class="app-container">
-        <!--Countdown Hero Section-->
-        <header class="Countdown-hero">
-             <p class="eyebrow">COUNTDOWN TO</p>
-            <h1 id="target-year">2027</h1>
+  <div class="app-container">
+    <!-- Live Watch, Date & Event Hero Section -->
+    <header class="countdown-hero">
+      <div class="date-header">
+        <span class="eyebrow" id="live-day">FRIDAY</span>
+        <span class="date-divider">•</span>
+        <span class="live-date" id="live-date">January 1, 2027</span>
+      </div>
 
-      <!-- 3 Festive Twinkle Bells -->
-      <div class="bells-row" aria-hidden="true">
-        <div class="bell-wrap">
-          <svg viewBox="0 0 64 64" class="bell-svg">
-            <path d="M32 8c-10 0-17 7-17 18v12l-5 6v3h44v-3l-5-6V26c0-11-7-18-17-18z" fill="#fbbf24"/>
-            <circle cx="32" cy="51" r="5" fill="#f59e0b"/>
-            <circle cx="32" cy="6" r="3.5" fill="#ef4444"/>
-          </svg>
-          <span class="sparkle">✦</span>
-        </div>
+      <!-- 2027 with 3 Hanging Twinkle Bells Attached -->
+      <div class="year-ornament-wrap">
+        <h1 id="target-year">2027</h1>
 
-        <div class="bell-wrap">
-          <svg viewBox="0 0 64 64" class="bell-svg">
-            <path d="M32 8c-10 0-17 7-17 18v12l-5 6v3h44v-3l-5-6V26c0-11-7-18-17-18z" fill="#fbbf24"/>
-            <circle cx="32" cy="51" r="5" fill="#f59e0b"/>
-            <circle cx="32" cy="6" r="3.5" fill="#ef4444"/>
-          </svg>
-          <span class="sparkle">✦</span>
-        </div>
+        <div class="hanging-bells" aria-hidden="true">
+          <div class="bell-hang">
+            <span class="string"></span>
+            <svg viewBox="0 0 64 64" class="bell-svg">
+              <path d="M32 8c-10 0-17 7-17 18v12l-5 6v3h44v-3l-5-6V26c0-11-7-18-17-18z" fill="#fbbf24"/>
+              <circle cx="32" cy="51" r="5" fill="#f59e0b"/>
+              <circle cx="32" cy="6" r="3.5" fill="#ef4444"/>
+            </svg>
+            <span class="sparkle">✦</span>
+          </div>
 
-        <div class="bell-wrap">
-          <svg viewBox="0 0 64 64" class="bell-svg">
-            <path d="M32 8c-10 0-17 7-17 18v12l-5 6v3h44v-3l-5-6V26c0-11-7-18-17-18z" fill="#fbbf24"/>
-            <circle cx="32" cy="51" r="5" fill="#f59e0b"/>
-            <circle cx="32" cy="6" r="3.5" fill="#ef4444"/>
-          </svg>
-          <span class="sparkle">✦</span>
+          <div class="bell-hang">
+            <span class="string"></span>
+            <svg viewBox="0 0 64 64" class="bell-svg">
+              <path d="M32 8c-10 0-17 7-17 18v12l-5 6v3h44v-3l-5-6V26c0-11-7-18-17-18z" fill="#fbbf24"/>
+              <circle cx="32" cy="51" r="5" fill="#f59e0b"/>
+              <circle cx="32" cy="6" r="3.5" fill="#ef4444"/>
+            </svg>
+            <span class="sparkle">✦</span>
+          </div>
+
+          <div class="bell-hang">
+            <span class="string"></span>
+            <svg viewBox="0 0 64 64" class="bell-svg">
+              <path d="M32 8c-10 0-17 7-17 18v12l-5 6v3h44v-3l-5-6V26c0-11-7-18-17-18z" fill="#fbbf24"/>
+              <circle cx="32" cy="51" r="5" fill="#f59e0b"/>
+              <circle cx="32" cy="6" r="3.5" fill="#ef4444"/>
+            </svg>
+            <span class="sparkle">✦</span>
+          </div>
         </div>
       </div>
 
+      <!-- Horizontal Live Digital Watch -->
       <div class="timer-grid" aria-live="polite">
-            <div class="timer-grid" aria-live="polite">
-                <div class="time-box">
-                    <span id="days">00</span>
-                    <small>Days</small>
-                </div>
-                <div class="time-box">
-                    <span id="hours">00</span>
-                    <small>Hours</small>
-                </div>
-                <div class="time-box">
-                    <span id="minutes">00</span>
-                    <small>Minutes</small>
-                </div>  
-                <div class="time-box">
-                    <span id="seconds">00</span>
-                    <small>seconds</small>
-                </div>
-            </div>
-        </header> 
-        
-        <!--Add Goal Form-->
-        <section class="goal-controls">
-            <form id="goal-form">
-                <input
-                type="text"
-                id="goal-input"
-                placeholder="Write a 2027 goal (e.g., Build 5 web apps)..."
-                required
-                maxlength="80"
-                />
-                <select id="goal-category">
-                    <option value="Coding">Coding</option>
-                    <option value="Career">Career</option>
-                    <option value="Health">Health</option>
-                    <option value="Finance">Finance</option>
-                    <option value="Personal">Personal</option>
-                </select>
-                <button type="submit">Add Goal</button>
-            </form>
-        </section>
+        <div class="time-box">
+          <span id="watch-hours">00</span>
+          <small>Hours</small>
+        </div>
+        <div class="time-box">
+          <span id="watch-minutes">00</span>
+          <small>Minutes</small>
+        </div>
+        <div class="time-box">
+          <span id="watch-seconds">00</span>
+          <small>Seconds</small>
+        </div>
+        <div class="time-box ampm-box">
+          <span id="watch-ampm">PM</span>
+          <small id="watch-tz">fun and train</small>
+        </div>
+      </div>
+
+      <!-- Offline Event of the Day Pill -->
+      <div class="event-pill" id="event-of-day">
+         New Year's Day — Day 1 of 2027!
+      </div>
+    </header>
+
+    <!-- Add Goal Form -->
+    <section class="goal-controls">
+      <form id="goal-form">
+        <input
+          type="text"
+          id="goal-input"
+          placeholder="Write a 2027 goal (e.g., Build 5 web apps)..."
+          required
+          maxlength="80"
+        />
+        <select id="goal-category">
+          <option value="Coding">Coding</option>
+          <option value="Career">Career</option>
+          <option value="Health">Health</option>
+          <option value="Finance">Finance</option>
+          <option value="Personal">Personal</option>
+        </select>
+        <button type="submit">Add Goal</button>
+      </form>
+    </section>
+
     <!-- Kanban Goals Board -->
     <main class="board">
       <div class="column" data-status="vision">
         <div class="column-header">
           <div class="header-left">
-            <h2> 2027 Vision</h2>
+            <h2>2027 Vision</h2>
             <span class="count" id="count-vision">0</span>
           </div>
           <button class="add-col-btn" data-status="vision" title="Add to Vision">+</button>
@@ -121,7 +137,7 @@
       <div class="column" data-status="progress">
         <div class="column-header">
           <div class="header-left">
-            <h2> In Progress</h2>
+            <h2>In Progress</h2>
             <span class="count" id="count-progress">0</span>
           </div>
           <button class="add-col-btn" data-status="progress" title="Add to In Progress">+</button>
@@ -132,14 +148,14 @@
       <div class="column" data-status="achieved">
         <div class="column-header">
           <div class="header-left">
-            <h2> Achieved</h2>
+            <h2>Achieved</h2>
             <span class="count" id="count-achieved">0</span>
           </div>
           <button class="add-col-btn" data-status="achieved" title="Add to Achieved">+</button>
         </div>
         <div class="task-list" id="achieved"></div>
       </div>
-    </main>       
-    </div>    
+    </main>
+  </div>
 </body>
 </html>

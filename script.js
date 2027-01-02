@@ -1,38 +1,71 @@
-// --- 1. COUNTDOWN TIMER LOGIC ---
-const targetDate = new Date("January 1, 2027 00:00:00").getTime();
-let hasCelebrated = false;
+// --- 1. OFFLINE 2027 LIVE WATCH, DATE & EVENT OF THE DAY ---
+const events2027 = {
+  "01-01": "🎆 New Year's Day — Day 1 of 2027!",
+  "02-14": "❤️ Valentine's Day",
+  "03-08": "🌍 International Women's Day",
+  "03-26": "✝️ Good Friday",
+  "03-29": "🐣 Easter Monday",
+  "05-01": "🛠️ Labour Day",
+  "06-01": "🇰🇪 Madaraka Day",
+  "06-21": "☀️ Mid-Year Check-In — Review Your Goals!",
+  "10-10": "🇰🇪 Mazingira Day",
+  "10-20": "🇰🇪 Mashujaa Day",
+  "12-12": "🇰🇪 Jamhuri Day",
+  "12-25": "🎄 Christmas Day",
+  "12-26": "🎁 Boxing Day",
+  "12-31": "🥂 New Year's Eve — Year-End Wrap Up"
+};
 
-function updateCountdown() {
-  const now = Date.now();
-  const diff = targetDate - now;
-
-  if (diff <= 0) {
-    document.getElementById("days").textContent = "00";
-    document.getElementById("hours").textContent = "00";
-    document.getElementById("minutes").textContent = "00";
-    document.getElementById("seconds").textContent = "00";
-    document.querySelector(".eyebrow").textContent = "HAPPY NEW YEAR!";
-    
-    if (!hasCelebrated && typeof confetti === "function") {
-      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
-      hasCelebrated = true;
-    }
-    return;
-  }
-
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / 1000 / 60) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-
-  document.getElementById("days").textContent = String(days).padStart(2, "0");
-  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-  document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-  document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+function getDayOfYear(date) {
+  const start = new Date(date.getFullYear(), 0, 0);
+  const diff = date - start;
+  return Math.floor(diff / (1000 * 60 * 60 * 24));
 }
 
-setInterval(updateCountdown, 1000);
-updateCountdown();
+function updateLiveWatch() {
+  const now = new Date();
+
+  // Day of week & formatted date (works 100% offline via device clock)
+  const dayName = now.toLocaleDateString("en-US", { weekday: "long" }).toUpperCase();
+  const fullDate = now.toLocaleDateString("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric"
+  });
+
+  document.getElementById("live-day").textContent = dayName;
+  document.getElementById("live-date").textContent = fullDate;
+
+  // 12-Hour Watch with AM/PM
+  let hours = now.getHours();
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+  const ampm = hours >= 12 ? "PM" : "AM";
+
+  hours = hours % 12;
+  hours = hours ? hours : 12;
+
+  document.getElementById("watch-hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("watch-minutes").textContent = String(minutes).padStart(2, "0");
+  document.getElementById("watch-seconds").textContent = String(seconds).padStart(2, "0");
+  document.getElementById("watch-ampm").textContent = ampm;
+
+  // Offline Event of the Day (or smart daily progress fallback)
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  const key = `${month}-${day}`;
+  const eventEl = document.getElementById("event-of-day");
+
+  if (events2027[key]) {
+    eventEl.textContent = events2027[key];
+  } else {
+    const dayNum = getDayOfYear(now);
+    eventEl.textContent = `📅 Day ${dayNum} of 365 — Keep Building!`;
+  }
+}
+
+setInterval(updateLiveWatch, 1000);
+updateLiveWatch();
 
 // --- 2. GOALS BOARD & LOCAL STORAGE ---
 const STORAGE_KEY = "ny_2027_goals";
@@ -40,7 +73,7 @@ const STORAGE_KEY = "ny_2027_goals";
 let goals = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
   { id: "1", text: "Deploy my 2027 developer portfolio", category: "Coding", status: "progress" },
   { id: "2", text: "Contribute to an open-source project", category: "Career", status: "vision" },
-  { id: "3", text: "Set up my New Year countdown app", category: "Coding", status: "achieved" }
+  { id: "3", text: "Launch my 2027 Watch & Goals app", category: "Coding", status: "achieved" }
 ];
 
 function saveGoals() {
@@ -53,7 +86,7 @@ function renderBoard() {
   statuses.forEach((status) => {
     const listEl = document.getElementById(status);
     const filtered = goals.filter((g) => g.status === status);
-    
+
     document.getElementById(`count-${status}`).textContent = filtered.length;
     listEl.innerHTML = "";
 
@@ -71,7 +104,6 @@ function renderBoard() {
         <p class="goal-text"></p>
       `;
 
-      // Use textContent to prevent XSS injection
       card.querySelector(".goal-text").textContent = goal.text;
 
       // Delete handler
@@ -90,7 +122,7 @@ function renderBoard() {
   });
 }
 
-// --- 3. ADD NEW GOAL ---
+// --- 3. ADD NEW GOAL FROM TOP FORM ---
 document.getElementById("goal-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const input = document.getElementById("goal-input");
@@ -137,7 +169,6 @@ document.querySelectorAll(".column").forEach((column) => {
       saveGoals();
       renderBoard();
 
-      // Celebrate when a user completes a goal!
       if (newStatus === "achieved" && typeof confetti === "function") {
         confetti({ particleCount: 60, spread: 55, origin: { y: 0.7 } });
       }
@@ -145,14 +176,13 @@ document.querySelectorAll(".column").forEach((column) => {
   });
 });
 
-// --- 5. INLINE ADD BUTTON PER COLUMN ---
+// --- 5. INLINE '+' BUTTON PER COLUMN ---
 document.querySelectorAll(".add-col-btn").forEach((btn) => {
   btn.addEventListener("click", (e) => {
     e.stopPropagation();
     const status = btn.dataset.status;
     const listEl = document.getElementById(status);
 
-    // Prevent opening multiple input boxes in the same column
     if (listEl.querySelector(".inline-add-box")) {
       listEl.querySelector("input").focus();
       return;
@@ -193,9 +223,129 @@ document.querySelectorAll(".add-col-btn").forEach((btn) => {
   });
 });
 
-// Initial render
 renderBoard();
-// --- MIDNIGHT BLACKOUT & HIGH-ALTITUDE FIREWORKS ---
+
+// --- 6. WEB AUDIO FIREWORKS SOUND SYNTHESIZER ---
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === "suspended") {
+    audioCtx.resume();
+  }
+}
+
+// Sharp ignition strike/pop + rising whistle when rocket launches from bottom
+function playLaunchSound() {
+  if (!audioCtx || audioCtx.state !== "running") return;
+
+  const now = audioCtx.currentTime;
+
+  // Sharp ignition strike / mortar thump
+  const strikeOsc = audioCtx.createOscillator();
+  const strikeGain = audioCtx.createGain();
+  strikeOsc.type = "sine";
+  strikeOsc.frequency.setValueAtTime(190, now);
+  strikeOsc.frequency.exponentialRampToValueAtTime(45, now + 0.12);
+
+  strikeGain.gain.setValueAtTime(0.28, now);
+  strikeGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+
+  strikeOsc.connect(strikeGain);
+  strikeGain.connect(audioCtx.destination);
+  strikeOsc.start(now);
+  strikeOsc.stop(now + 0.12);
+
+  // Brief spark-hiss burst when fuse is struck
+  const hissSize = Math.floor(audioCtx.sampleRate * 0.14);
+  const hissBuffer = audioCtx.createBuffer(1, hissSize, audioCtx.sampleRate);
+  const hissData = hissBuffer.getChannelData(0);
+  for (let i = 0; i < hissSize; i++) {
+    hissData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.04));
+  }
+
+  const hiss = audioCtx.createBufferSource();
+  hiss.buffer = hissBuffer;
+
+  const hissFilter = audioCtx.createBiquadFilter();
+  hissFilter.type = "highpass";
+  hissFilter.frequency.setValueAtTime(2400, now);
+
+  const hissGain = audioCtx.createGain();
+  hissGain.gain.setValueAtTime(0.18, now);
+  hissGain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+
+  hiss.connect(hissFilter);
+  hissFilter.connect(hissGain);
+  hissGain.connect(audioCtx.destination);
+  hiss.start(now);
+
+  // Rising rocket whistle following the strike
+  const whistleOsc = audioCtx.createOscillator();
+  const whistleGain = audioCtx.createGain();
+
+  whistleOsc.type = "sine";
+  whistleOsc.frequency.setValueAtTime(320, now + 0.04);
+  whistleOsc.frequency.exponentialRampToValueAtTime(980, now + 0.68);
+
+  whistleGain.gain.setValueAtTime(0.055, now + 0.04);
+  whistleGain.gain.exponentialRampToValueAtTime(0.001, now + 0.68);
+
+  whistleOsc.connect(whistleGain);
+  whistleGain.connect(audioCtx.destination);
+
+  whistleOsc.start(now + 0.04);
+  whistleOsc.stop(now + 0.68);
+}
+
+// Deep boom + crackle sound when rocket bursts at the top
+function playExplosionSound() {
+  if (!audioCtx || audioCtx.state !== "running") return;
+
+  const now = audioCtx.currentTime;
+
+  const subOsc = audioCtx.createOscillator();
+  const subGain = audioCtx.createGain();
+  subOsc.type = "triangle";
+  subOsc.frequency.setValueAtTime(130, now);
+  subOsc.frequency.exponentialRampToValueAtTime(32, now + 0.45);
+
+  subGain.gain.setValueAtTime(0.35, now);
+  subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+
+  subOsc.connect(subGain);
+  subGain.connect(audioCtx.destination);
+  subOsc.start(now);
+  subOsc.stop(now + 0.45);
+
+  const bufferSize = audioCtx.sampleRate * 0.8;
+  const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.22));
+  }
+
+  const noise = audioCtx.createBufferSource();
+  noise.buffer = noiseBuffer;
+
+  const filter = audioCtx.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.setValueAtTime(1100, now);
+
+  const noiseGain = audioCtx.createGain();
+  noiseGain.gain.setValueAtTime(0.28, now);
+  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+
+  noise.connect(filter);
+  filter.connect(noiseGain);
+  noiseGain.connect(audioCtx.destination);
+
+  noise.start(now);
+}
+
+// --- 7. MIDNIGHT BLACKOUT & HIGH-ALTITUDE FIREWORKS ---
 const canvas = document.getElementById("fireworks-canvas");
 const ctx = canvas.getContext("2d");
 const overlay = document.getElementById("celebration-overlay");
@@ -212,15 +362,13 @@ resizeCanvas();
 
 class Rocket {
   constructor() {
-    // Launch from anywhere along the bottom edge
     this.x = Math.random() * (canvas.width * 0.84) + canvas.width * 0.08;
     this.y = canvas.height;
-    // Explode high near the top of the screen (15% to 38% from top)
     this.targetY = Math.random() * (canvas.height * 0.23) + canvas.height * 0.15;
-    this.speed = Math.random() * 3.5 + 8.5; // Fast upward launch
+    this.speed = Math.random() * 3.5 + 8.5;
     this.hue = Math.floor(Math.random() * 360);
     this.trail = [];
-     playLaunchSound(); // Whistle as rocket shoots up
+    playLaunchSound();
   }
 
   update() {
@@ -228,7 +376,7 @@ class Rocket {
     if (this.trail.length > 8) this.trail.shift();
 
     this.y -= this.speed;
-    this.speed *= 0.992; // Slight gravity slowdown as it reaches the top
+    this.speed *= 0.992;
 
     if (this.y <= this.targetY || this.speed < 2.2) {
       this.explode();
@@ -249,7 +397,7 @@ class Rocket {
   }
 
   explode() {
-      playExplosionSound(); // Boom + crackle when it bursts at the top
+    playExplosionSound();
     const sparkCount = 95;
     for (let i = 0; i < sparkCount; i++) {
       const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.15;
@@ -295,7 +443,6 @@ class Spark {
 function animateFireworks() {
   if (!fireworksActive) return;
 
-  // Semi-transparent black wash creates realistic glowing trails against the dark sky
   ctx.fillStyle = "rgba(0, 0, 0, 0.18)";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
@@ -320,117 +467,44 @@ function startNewYearCelebration() {
   if (fireworksActive) return;
   fireworksActive = true;
 
-  // Turn the entire screen dark smoothly
   overlay.hidden = false;
   requestAnimationFrame(() => overlay.classList.add("active"));
 
-  // Launch an opening volley of 5 rockets from the bottom
   for (let i = 0; i < 5; i++) {
     setTimeout(() => rockets.push(new Rocket()), i * 220);
   }
   animateFireworks();
 }
 
-// Allow user to close the dark sky and return to their 2027 goals board
+// Close dark sky & return to 2027 goals board
 document.getElementById("continue-board-btn").addEventListener("click", () => {
   fireworksActive = false;
   overlay.classList.remove("active");
   setTimeout(() => { overlay.hidden = true; }, 1200);
 });
 
-// Trigger blackout fireworks preview from the discreet sidebar button
-document.getElementById("preview-midnight-btn").addEventListener("click", () => {
-  startNewYearCelebration();
-  initAudio()
-document.getElementById("preview-midnight-btn").addEventListener("click", () => {
+// --- 8. ADMIN-ONLY FIREWORKS PREVIEW UNLOCK ---
+const previewBtn = document.getElementById("preview-midnight-btn");
+
+previewBtn.addEventListener("click", () => {
   initAudio();
   startNewYearCelebration();
 });
 
-// Also unlock audio on any earlier click so midnight auto-launch has sound ready
 document.addEventListener("click", initAudio, { once: true });
 
+// Show button only via ?admin=true or Ctrl + Shift + F
+if (new URLSearchParams(window.location.search).get("admin") === "true") {
+  previewBtn.hidden = false;
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "f") {
+    previewBtn.hidden = !previewBtn.hidden;
+  }
 });
 
-// --- WEB AUDIO FIREWORKS SOUND SYNTHESIZER ---
-let audioCtx = null;
-
-function initAudio() {
-  if (!audioCtx) {
-    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  }
-  if (audioCtx.state === "suspended") {
-    audioCtx.resume();
-  }
+// --- 9. OFFLINE SERVICE WORKER REGISTRATION ---
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
 }
-
-// 1. Rising whistle sound when a rocket shoots from the bottom
-function playLaunchSound() {
-  if (!audioCtx || audioCtx.state !== "running") return;
-
-  const osc = audioCtx.createOscillator();
-  const gain = audioCtx.createGain();
-  const now = audioCtx.currentTime;
-
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(280, now);
-  osc.frequency.exponentialRampToValueAtTime(950, now + 0.65);
-
-  gain.gain.setValueAtTime(0.06, now);
-  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.65);
-
-  osc.connect(gain);
-  gain.connect(audioCtx.destination);
-
-  osc.start(now);
-  osc.stop(now + 0.65);
-}
-
-// 2. Deep boom + crackle sound when the rocket pops at the top
-function playExplosionSound() {
-  if (!audioCtx || audioCtx.state !== "running") return;
-
-  const now = audioCtx.currentTime;
-
-  // Low-frequency bass thump
-  const subOsc = audioCtx.createOscillator();
-  const subGain = audioCtx.createGain();
-  subOsc.type = "triangle";
-  subOsc.frequency.setValueAtTime(130, now);
-  subOsc.frequency.exponentialRampToValueAtTime(32, now + 0.45);
-
-  subGain.gain.setValueAtTime(0.35, now);
-  subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-
-  subOsc.connect(subGain);
-  subGain.connect(audioCtx.destination);
-  subOsc.start(now);
-  subOsc.stop(now + 0.45);
-
-  // Filtered white-noise burst for the realistic firework crackle
-  const bufferSize = audioCtx.sampleRate * 0.8;
-  const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-  const data = noiseBuffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.22));
-  }
-
-  const noise = audioCtx.createBufferSource();
-  noise.buffer = noiseBuffer;
-
-  const filter = audioCtx.createBiquadFilter();
-  filter.type = "bandpass";
-  filter.frequency.setValueAtTime(1100, now);
-
-  const noiseGain = audioCtx.createGain();
-  noiseGain.gain.setValueAtTime(0.28, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
-
-  noise.connect(filter);
-  filter.connect(noiseGain);
-  noiseGain.connect(audioCtx.destination);
-
-  noise.start(now);
-}
-
-

@@ -1,67 +1,179 @@
-:root{
-    --bg-dark:#090d16;
-    --card-bg:rgba(255,255,255,0.05);
-    --card-border:rgba(255,255,255,0.1);
-    --accent-gold:#fbbf24;
-    --accent-blue:#38bdf8;
-    --text-main:#f8fafc;
-    --text-muted:#94a3b8;
+:root {
+  --bg-dark: #090d16;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --accent-gold: #fbbf24;
+  --accent-blue: #38bdf8;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
 }
 
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-body{
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    background: radial-gradient(circle at top, #1e293b 0%,var(--bg-dark)70%);
-    color: var(--text-main);
-    min-height: 100vh;
-    padding: 2rem 1rem;
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 70%);
+  color: var(--text-main);
+  min-height: 100vh;
+  padding: 1.5rem 1rem;
 }
 
-.app-container{
-    max-width: 1100px;
-    margin: 0 auto;
+.app-container {
+  max-width: 1100px;
+  margin: 0 auto;
 }
-/*Countdown Section*/
 
+/* Top Watch & Daily Event Hero Section */
+.countdown-hero {
+  text-align: center;
+  padding: 1.75rem 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  backdrop-filter: blur(12px);
+  margin-bottom: 1.75rem;
+}
 
-.eyebrow{
-    letter-spacing: 0.25em;
-    font-style: italic;
-    font-size: 1.65rem;
-    font-weight: 900;
-     font-family:arial, sans-serif;
-     color: rgb(17, 37, 172);
-     animation: rotateColors 20s ; /* 5 colors x 5 seconds = 10s */
-     }
-    @keyframes rotateColors {
-      0%   { color: #761253; }
-      33%  { color: #763410; } /* Coffee brown */
-      66%  { color: #0ca05d; } /* Forest green */
-      100% { color: #0f9dc1; }
-     }
+.date-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
 
+.eyebrow {
+  letter-spacing: 0.22em;
+  font-style: italic;
+  font-size: 1.25rem;
+  font-weight: 900;
+  font-family: Arial, sans-serif;
+  color: #0f9dc1;
+  animation: rotateColors 20s infinite alternate;
+}
 
+.date-divider {
+  color: var(--accent-gold);
+  font-weight: 900;
+}
 
+.live-date {
+  color: var(--text-main);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
 
+@keyframes rotateColors {
+  0%   { color: #761253; }
+  33%  { color: #763410; }
+  66%  { color: #0ca05d; }
+  100% { color: #0f9dc1; }
+}
 
-h1{
-    font-size: clamp(4.5rem,15vw,1rem);
-    margin: 0.25rem 0 1.5rem;
-    background: linear-gradient(to right,#d50d1e,var(--accent-gold));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: rotateColors 20s ;
-    }
-   
+/* Unified 2027 + Hanging Bells */
+.year-ornament-wrap {
+  position: relative;
+  display: inline-block;
+  margin: 0.4rem 0 2.6rem;
+}
+
+h1 {
+  font-size: clamp(4.5rem, 14vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.85;
+  margin: 0;
+  background: linear-gradient(to right, #d50d1e, var(--accent-gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hanging-bells {
+  position: absolute;
+  top: 92%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 8%;
+  pointer-events: none;
+}
+
+.bell-hang {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: bellSwing 2.6s ease-in-out infinite;
+}
+
+.bell-hang:nth-child(1) .string { height: 8px; }
+.bell-hang:nth-child(2) .string { height: 14px; }
+.bell-hang:nth-child(3) .string { height: 8px; }
+
+.bell-hang:nth-child(2) { animation-delay: 0.35s; }
+.bell-hang:nth-child(3) { animation-delay: 0.7s; }
+
+.string {
+  width: 2px;
+  background: linear-gradient(to bottom, #fbbf24, #ef4444);
+  display: block;
+}
+
+.bell-svg {
+  width: clamp(26px, 3.8vw, 36px);
+  height: clamp(26px, 3.8vw, 36px);
+  margin-top: -2px;
+  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.65));
+  animation: bellGlow 1.8s ease-in-out infinite alternate;
+}
+
+.sparkle {
+  position: absolute;
+  bottom: -2px;
+  right: -6px;
+  color: #fff;
+  font-size: 0.85rem;
+  text-shadow: 0 0 8px #fbbf24;
+  animation: twinkle 1.4s ease-in-out infinite alternate;
+}
+
+.bell-hang:nth-child(2) .sparkle {
+  left: -6px;
+  right: auto;
+  animation-delay: 0.5s;
+}
+
+.bell-hang:nth-child(3) .sparkle {
+  animation-delay: 0.9s;
+}
+
+@keyframes bellSwing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(9deg); }
+  75% { transform: rotate(-9deg); }
+}
+
+@keyframes bellGlow {
+  from { filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.45)); }
+  to   { filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.95)); }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.2; transform: scale(0.7); }
+  to   { opacity: 1; transform: scale(1.25); }
+}
+
+/* Horizontal Live Digital Watch */
 .timer-grid {
   display: flex;
   flex-direction: row;
-  flex-wrap: nowrap; /* Forces all 4 boxes onto one horizontal line */
+  flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
   gap: clamp(0.5rem, 2vw, 1.25rem);
@@ -71,8 +183,8 @@ h1{
 }
 
 .time-box {
-  flex: 1 1 0; /* Gives all 4 boxes equal horizontal width */
-  min-width: 0; /* Prevents boxes from overflowing on narrow screens */
+  flex: 1 1 0;
+  min-width: 0;
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid var(--card-border);
   border-radius: 14px;
@@ -87,6 +199,10 @@ h1{
   color: var(--accent-blue);
 }
 
+.ampm-box span {
+  color: var(--accent-gold);
+}
+
 .time-box small {
   color: var(--text-muted);
   text-transform: uppercase;
@@ -94,212 +210,221 @@ h1{
   letter-spacing: 0.08em;
 }
 
-
-/*Input Form */
-.goal-controls{
-    margin-bottom: 2rem;
+/* Offline Event of the Day Pill */
+.event-pill {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.5rem 1.25rem;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  border-radius: 999px;
+  color: var(--accent-gold);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
-#goal-input{
-    flex: 1 1 300px;
-    padding: 0.85rem 1rem;
-    border-radius: 10px;
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-    color: var(--text-main);
-    font-size: 1rem;
+/* Input Form */
+.goal-controls {
+  margin-bottom: 1.75rem;
 }
 
-#goal-category,button{
-    padding: 0.85rem 1.25rem;
-    border-radius: 10px;
-    border: 1px solid var(--card-border);
-    font-size: 1rem;
-    cursor: pointer;
-}
-
-#goal-category{
-    background: #1e293b;
-    color: var(--text-main);
-}
-
-button[type="submit"]{
-    background: var(--accent-gold);
-    color: #090d16;
-    font-weight: 700;
-    border: none;
-    transition: transform 0.15s ease;
-}
-
-button[type="submit"]:hover{
-    transform: translateY(-2px);
-}
-
-.board{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 1.5rem;
-}
-
-.column{
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    padding: 1.25rem;
-    min-height: 360px;
-    display: flex;
-    flex-direction: column;
-}
-
-.column-header{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid var(--card-border);
-}
-
-.column-header h2{
-    font-size: 1.25rem;
-}
-
-.count{
-    background: rgba(255,255,255,0.1);
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    font-size: 0.85rem;
-}
-
-.task-list{
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-}
-
-/*Goal Cards*/
-.goal-card{
-    background: rgba(1, 5, 71, 0.85);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding:1rem;
-    cursor: grab;
-    transition: transform 0.15s ease;,opacity 0.15s ease;
-}
-
-.goal-card.dragging{
-    opacity: 0.4;
-}
-
-.goal-card:active{
-    cursor: grabbing;
-}
-
-.card-top{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.5rem;
-}
-
-.tag{
-    padding: 0.2rem 0.6rem;
-    border-radius: 6px;
-    font-size: 0.75rem;
-    background:rgba(255,255,255,0.15);
-    color:var(--accent-blue);
-    font-weight: 700;
-}
-
-.delete-btn{
-    background: transparent;
-    border: none;
-    color: var(--text-muted);
-    padding: 0.2rem 0.4rem;
-    font-size: 1rem;
-}
-
-.delete-btn:hover{
-    color: #f87171;
-}
-
-.goal-text{
-    font-size: 0.95rem;
-    line-height: 1.4;
-}
-/* Festive Twinkle Bells */
-.bells-row {
+#goal-form {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+#goal-input {
+  flex: 1 1 300px;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-main);
+  font-size: 1rem;
+}
+
+#goal-category, button {
+  padding: 0.85rem 1.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+#goal-category {
+  background: #1e293b;
+  color: var(--text-main);
+}
+
+button[type="submit"] {
+  background: var(--accent-gold);
+  color: #090d16;
+  font-weight: 700;
+  border: none;
+  transition: transform 0.15s ease;
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+}
+
+/* Kanban Goals Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
   gap: 1.5rem;
-  margin: -0.5rem 0 1.5rem;
 }
 
-.bell-wrap {
-  position: relative;
-  width: 42px;
-  height: 42px;
+.column {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 1.25rem;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+}
+
+.column.drag-over {
+  border-color: var(--accent-blue);
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.column-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.column-header h2 {
+  font-size: 1.2rem;
+}
+
+.count {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+/* Sleek + Button Inside Each Column Header */
+.add-col-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--accent-gold);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.15s ease, transform 0.15s ease;
 }
 
-.bell-svg {
-  width: 100%;
-  height: 100%;
-  transform-origin: top center;
-  filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.55));
-  animation: bellSwing 2.6s ease-in-out infinite, bellGlow 1.8s ease-in-out infinite alternate;
+.add-col-btn:hover {
+  background: var(--accent-gold);
+  color: #090d16;
+  transform: scale(1.08);
 }
 
-/* Stagger the swing timing so all 3 bells look natural */
-.bell-wrap:nth-child(2) .bell-svg {
-  animation-delay: 0.35s;
+.task-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.bell-wrap:nth-child(3) .bell-svg {
-  animation-delay: 0.7s;
+/* Goal Cards */
+.goal-card {
+  background: rgba(1, 5, 71, 0.85);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 1rem;
+  cursor: grab;
+  transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
-.sparkle {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  color: #64035f;
-  font-size: 0.85rem;
-  text-shadow: 0 0 8px #fbbf24;
-  animation: twinkle 1.4s ease-in-out infinite alternate;
+.goal-card.dragging {
+  opacity: 0.4;
 }
 
-.bell-wrap:nth-child(2) .sparkle {
-  top: auto;
-  bottom: 0;
-  left: -4px;
-  right: auto;
-  animation-delay: 0.5s;
+.goal-card:active {
+  cursor: grabbing;
 }
 
-.bell-wrap:nth-child(3) .sparkle {
-  animation-delay: 0.9s;
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
 }
 
-@keyframes bellSwing {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: rotate(10deg); }
-  75% { transform: rotate(-10deg); }
+.tag {
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--accent-blue);
+  font-weight: 700;
 }
 
-@keyframes bellGlow {
-  from { filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.4)); }
-  to   { filter: drop-shadow(0 0 16px rgba(251, 191, 36, 0.95)); }
+.delete-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 0.2rem 0.4rem;
+  font-size: 1rem;
 }
 
-@keyframes twinkle {
-  from { opacity: 0.2; transform: scale(0.7); }
-  to   { opacity: 1; transform: scale(1.25); }
+.delete-btn:hover {
+  color: #f87171;
 }
+
+.goal-text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Top-Right Admin Fireworks Preview Button */
+.fireworks {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 80;
+}
+
+.preview-btn {
+  background: rgba(15, 23, 42, 0.85);
+  color: var(--accent-gold);
+  border: 1px dashed rgba(251, 191, 36, 0.45);
+  border-radius: 999px;
+  padding: 0.45rem 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.preview-btn:hover {
+  background: rgba(251, 191, 36, 0.18);
+  border-style: solid;
+}
+
 /* Full-Screen Pitch-Black Midnight Takeover */
 .celebration-overlay {
   position: fixed;
@@ -322,7 +447,6 @@ button[type="submit"]:hover{
   display: block;
 }
 
-/* Happy New Year Statement Pinned at the Top */
 .midnight-message {
   position: relative;
   z-index: 10;
@@ -353,7 +477,7 @@ button[type="submit"]:hover{
 }
 
 .continue-btn {
-  pointer-events: auto; /* Re-enables clicking on the button */
+  pointer-events: auto;
   position: fixed;
   bottom: 2rem;
   left: 50%;
@@ -382,25 +506,4 @@ button[type="submit"]:hover{
 @keyframes fadeSlideDown {
   from { opacity: 0; transform: translateY(-25px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-
-/* Discreet Sidebar Preview Button */
-.preview-btn {
-  margin-top: auto; /* Pushes button cleanly to the bottom of the left sidebar */
-  width: 100%;
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-muted);
-  border: 1px dashed rgba(255, 255, 255, 0.15);
-  border-radius: 12px;
-  padding: 0.6rem 1rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  transition: all 0.2s ease;
-}
-
-.preview-btn:hover {
-  background: rgba(251, 191, 36, 0.12);
-  color: var(--accent-gold);
-  border-color: rgba(251, 191, 36, 0.45);
 }
